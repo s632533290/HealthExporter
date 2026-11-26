@@ -3,1122 +3,143 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HealthExport Local | Export Apple Health data for AI, locally</title>
-  <meta name="description" content="HealthExport Local turns Apple Health data into CSV files and AI-ready local summaries. No account, no AI API call, no health data upload.">
-  <meta property="og:title" content="HealthExport Local">
-  <meta property="og:description" content="Export Apple Health data for AI, locally. CSV files and AI-ready summaries generated on device.">
-  <meta property="og:image" content="https://s632533290.github.io/HealthExporter/assets/product-hunt/gallery/01-portable-apple-health-data.png">
+  <title>HealthExport Local | Apple Health overview and CSV export</title>
+  <meta name="description" content="Review Apple Health data on your iPhone. Choose a date range and data categories, then save or share a CSV created on your device.">
   <meta name="theme-color" content="#f7fbff">
-  <link rel="icon" href="assets/product-hunt/thumbnail/healthexport-local-producthunt-thumbnail.png">
-  <style>
-    :root {
-      --ink: #071426;
-      --ink-soft: #17253a;
-      --muted: #66758c;
-      --quiet: #91a0b7;
-      --blue: #006df2;
-      --blue-2: #36a3ff;
-      --green: #31c56b;
-      --line: rgba(8, 93, 181, 0.12);
-      --line-strong: rgba(8, 93, 181, 0.18);
-      --page: #f7fbff;
-      --surface: rgba(255, 255, 255, 0.82);
-      --surface-solid: #ffffff;
-      --shadow: 0 24px 80px rgba(16, 59, 112, 0.13);
-      --shadow-tight: 0 14px 34px rgba(16, 59, 112, 0.12);
-      --radius: 28px;
-      --max: 1220px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-      background:
-        linear-gradient(120deg, transparent 0 47%, rgba(0, 109, 242, 0.055) 47% 47.35%, transparent 47.35% 100%) 0 0 / 124px 124px,
-        radial-gradient(circle at 82% 12%, rgba(0, 109, 242, 0.13), transparent 31%),
-        radial-gradient(circle at 12% 42%, rgba(49, 197, 107, 0.11), transparent 28%),
-        linear-gradient(180deg, #ffffff 0%, var(--page) 48%, #eef8ff 100%);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: geometricPrecision;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(0, 109, 242, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 109, 242, 0.035) 1px, transparent 1px);
-      background-size: 86px 86px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 72%);
-      z-index: -1;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .shell {
-      width: min(var(--max), calc(100vw - 48px));
-      margin: 0 auto;
-    }
-
-    .nav {
-      height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 13px;
-      text-decoration: none;
-      font-weight: 850;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      white-space: nowrap;
-    }
-
-    .brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      box-shadow: 0 10px 30px rgba(0, 109, 242, 0.2);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 34px;
-      color: var(--ink-soft);
-      font-size: 14px;
-      font-weight: 720;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-    }
-
-    .nav-links a:hover {
-      color: var(--blue);
-    }
-
-    .button {
-      min-height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 0 20px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 820;
-      letter-spacing: -0.01em;
-      background: var(--blue);
-      color: #fff;
-      box-shadow: 0 18px 38px rgba(0, 109, 242, 0.25);
-      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
-    }
-
-    .button:hover {
-      transform: translateY(-1px);
-      background: #005fd5;
-      box-shadow: 0 22px 46px rgba(0, 109, 242, 0.3);
-    }
-
-    .button.secondary {
-      color: var(--ink);
-      background: rgba(255,255,255,0.86);
-      border: 1px solid var(--line-strong);
-      box-shadow: 0 12px 28px rgba(16, 59, 112, 0.08);
-    }
-
-    .hero {
-      min-height: calc(100dvh - 78px);
-      padding: 46px 0 58px;
-      display: grid;
-      grid-template-columns: 0.82fr 1.18fr;
-      gap: 56px;
-      align-items: center;
-    }
-
-    .hero-copy {
-      padding-bottom: 26px;
-    }
-
-    h1 {
-      margin: 0;
-      max-width: 650px;
-      font-size: clamp(52px, 6.45vw, 92px);
-      line-height: 1;
-      letter-spacing: -0.048em;
-      color: var(--ink);
-    }
-
-    .accent {
-      color: var(--blue);
-    }
-
-    .lead {
-      margin: 26px 0 0;
-      max-width: 530px;
-      color: var(--muted);
-      font-size: clamp(20px, 2.1vw, 27px);
-      line-height: 1.35;
-      letter-spacing: -0.02em;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 34px;
-    }
-
-    .hero-points {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 38px;
-      max-width: 620px;
-    }
-
-    .micro-proof {
-      min-height: 66px;
-      padding: 12px;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.62);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(18px);
-    }
-
-    .micro-proof strong {
-      display: block;
-      font-size: 13px;
-      letter-spacing: -0.01em;
-    }
-
-    .micro-proof span {
-      display: block;
-      margin-top: 4px;
-      font-size: 12px;
-      line-height: 1.35;
-      color: var(--muted);
-    }
-
-    .stage {
-      position: relative;
-      min-height: 640px;
-    }
-
-    .stage-board {
-      position: absolute;
-      inset: 54px 0 18px 92px;
-      border-radius: 44px;
-      background:
-        linear-gradient(135deg, rgba(255,255,255,0.95), rgba(242,249,255,0.74)),
-        linear-gradient(120deg, transparent 0 49%, rgba(0,109,242,0.09) 49% 49.4%, transparent 49.4% 100%);
-      border: 1px solid rgba(8, 93, 181, 0.13);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .stage-board::before,
-    .stage-board::after {
-      content: "";
-      position: absolute;
-      left: 6%;
-      right: -8%;
-      height: 96px;
-      border: 2px solid rgba(0, 109, 242, 0.12);
-      border-left: 0;
-      border-right: 0;
-      border-radius: 50%;
-      transform: rotate(-8deg);
-    }
-
-    .stage-board::before {
-      bottom: 90px;
-    }
-
-    .stage-board::after {
-      bottom: 55px;
-      border-color: rgba(49, 197, 107, 0.13);
-      transform: rotate(-4deg);
-    }
-
-    .phone {
-      position: absolute;
-      top: 4px;
-      left: 338px;
-      width: 302px;
-      padding: 11px;
-      border-radius: 46px;
-      background: #111d30;
-      box-shadow: 0 34px 86px rgba(7, 20, 38, 0.22);
-      z-index: 4;
-    }
-
-    .phone img {
-      border-radius: 35px;
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-
-    .float-card {
-      position: absolute;
-      border-radius: 22px;
-      background: rgba(255,255,255,0.9);
-      border: 1px solid rgba(8, 93, 181, 0.12);
-      box-shadow: var(--shadow-tight);
-      backdrop-filter: blur(18px);
-      z-index: 5;
-    }
-
-    .source-card {
-      top: 88px;
-      left: 90px;
-      width: 150px;
-      padding: 18px;
-      text-align: center;
-    }
-
-    .source-card img {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 12px;
-      border-radius: 14px;
-    }
-
-    .source-card strong,
-    .summary-card strong,
-    .csv-card strong,
-    .ai-card strong {
-      display: block;
-      font-size: 14px;
-      letter-spacing: -0.01em;
-    }
-
-    .source-card span,
-    .summary-card span,
-    .csv-card span,
-    .ai-card span {
-      display: block;
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.35;
-    }
-
-    .csv-card {
-      left: 54px;
-      bottom: 106px;
-      width: 220px;
-      padding: 18px;
-    }
-
-    .table {
-      margin-top: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
-      color: var(--ink-soft);
-    }
-
-    .table div {
-      display: grid;
-      grid-template-columns: 1fr 0.8fr 0.7fr;
-      gap: 8px;
-      padding: 7px 0;
-      border-bottom: 1px solid rgba(8,93,181,0.1);
-    }
-
-    .summary-card {
-      right: 0;
-      top: 142px;
-      width: 250px;
-      padding: 20px;
-    }
-
-    .summary-card .tag {
-      display: inline-flex;
-      margin-bottom: 12px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      color: #0b8b43;
-      background: rgba(49,197,107,0.12);
-      font-size: 11px;
-      font-weight: 820;
-    }
-
-    .ai-card {
-      right: 22px;
-      bottom: 116px;
-      width: 260px;
-      padding: 18px;
-    }
-
-    .ai-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .ai-dot {
-      min-height: 46px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--blue);
-      font-weight: 900;
-      background: rgba(0,109,242,0.08);
-      border: 1px solid rgba(0,109,242,0.11);
-    }
-
-    .connector {
-      position: absolute;
-      border-top: 2px dashed rgba(0,109,242,0.55);
-      z-index: 3;
-    }
-
-    .connector.one {
-      top: 178px;
-      left: 236px;
-      width: 130px;
-      transform: rotate(15deg);
-    }
-
-    .connector.two {
-      top: 330px;
-      left: 258px;
-      width: 118px;
-      transform: rotate(-28deg);
-    }
-
-    .connector.three {
-      top: 290px;
-      right: 222px;
-      width: 104px;
-      transform: rotate(-10deg);
-    }
-
-    .connector.four {
-      bottom: 226px;
-      right: 248px;
-      width: 90px;
-      transform: rotate(18deg);
-    }
-
-    .proof-strip {
-      margin: -6px auto 0;
-      padding: 18px;
-      border-radius: 26px;
-      background: rgba(255,255,255,0.78);
-      border: 1px solid var(--line-strong);
-      box-shadow: var(--shadow-tight);
-      backdrop-filter: blur(20px);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-    }
-
-    .proof-item {
-      min-height: 74px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 0 26px;
-      border-right: 1px solid var(--line);
-    }
-
-    .proof-item:last-child {
-      border-right: 0;
-    }
-
-    .proof-item strong {
-      font-size: 19px;
-      letter-spacing: -0.03em;
-    }
-
-    .proof-item span {
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    section {
-      padding: 84px 0;
-    }
-
-    .section-head {
-      max-width: 720px;
-      margin: 0 auto 42px;
-      text-align: center;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: clamp(34px, 4.5vw, 56px);
-      line-height: 1;
-      letter-spacing: -0.055em;
-    }
-
-    .section-head p {
-      margin: 16px auto 0;
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 19px;
-      line-height: 1.5;
-    }
-
-    .workflow {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .step {
-      position: relative;
-      padding: 24px;
-      min-height: 206px;
-      border-radius: 26px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: 0 18px 46px rgba(16, 59, 112, 0.08);
-      overflow: hidden;
-    }
-
-    .step::after {
-      content: "";
-      position: absolute;
-      inset: auto 22px 22px auto;
-      width: 78px;
-      height: 78px;
-      border-radius: 28px;
-      border: 1px solid rgba(0,109,242,0.12);
-      background: linear-gradient(135deg, rgba(0,109,242,0.08), rgba(49,197,107,0.08));
-      transform: rotate(-8deg);
-    }
-
-    .step small {
-      color: var(--blue);
-      font-weight: 850;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      font-size: 11px;
-    }
-
-    .step strong {
-      display: block;
-      margin-top: 44px;
-      font-size: 23px;
-      letter-spacing: -0.04em;
-    }
-
-    .step p {
-      max-width: 240px;
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.48;
-    }
-
-    .gallery-wrap {
-      position: relative;
-      padding: 18px 0 34px;
-      overflow: visible;
-    }
-
-    .gallery-rail {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 18px;
-      width: min(var(--max), calc(100vw - 48px));
-      margin: 0 auto;
-    }
-
-    .gallery-card {
-      min-width: 0;
-      border-radius: 20px;
-      background: #fff;
-      box-shadow: 0 24px 60px rgba(16, 59, 112, 0.13);
-      border: 1px solid rgba(8,93,181,0.12);
-      overflow: hidden;
-    }
-
-    .gallery-card:nth-child(1),
-    .gallery-card:nth-child(2) {
-      grid-column: span 3;
-    }
-
-    .gallery-card:nth-child(3),
-    .gallery-card:nth-child(4),
-    .gallery-card:nth-child(5) {
-      grid-column: span 2;
-    }
-
-    .gallery-card img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .gallery-link {
-      display: flex;
-      justify-content: center;
-      margin-top: 42px;
-    }
-
-    .privacy-diagram {
-      display: grid;
-      grid-template-columns: 0.68fr 1.32fr;
-      gap: 42px;
-      align-items: center;
-      padding: 44px;
-      border-radius: 38px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(238,248,255,0.78));
-      border: 1px solid var(--line-strong);
-      box-shadow: var(--shadow);
-    }
-
-    .privacy-diagram h2 {
-      margin: 0;
-      font-size: clamp(36px, 4.5vw, 58px);
-      line-height: 1;
-      letter-spacing: -0.055em;
-    }
-
-    .privacy-diagram p {
-      margin: 18px 0 0;
-      color: var(--muted);
-      font-size: 18px;
-      line-height: 1.55;
-    }
-
-    .flow-line {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      align-items: center;
-    }
-
-    .flow-line::before {
-      content: "";
-      position: absolute;
-      left: 10%;
-      right: 10%;
-      top: 48%;
-      border-top: 2px dashed rgba(0,109,242,0.5);
-      z-index: 0;
-    }
-
-    .flow-node {
-      position: relative;
-      z-index: 1;
-      min-height: 148px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      border-radius: 24px;
-      background: #fff;
-      border: 1px solid var(--line);
-      box-shadow: 0 16px 36px rgba(16, 59, 112, 0.08);
-    }
-
-    .flow-node img {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      margin-bottom: 12px;
-    }
-
-    .flow-node strong {
-      font-size: 14px;
-      letter-spacing: -0.02em;
-    }
-
-    .flow-node span {
-      margin-top: 5px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .launch-grid {
-      display: grid;
-      grid-template-columns: 0.72fr 1.05fr 0.9fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .launch-panel {
-      padding: 28px;
-      border-radius: 28px;
-      background: rgba(255,255,255,0.83);
-      border: 1px solid var(--line);
-      box-shadow: 0 18px 44px rgba(16, 59, 112, 0.08);
-    }
-
-    .launch-panel h3 {
-      margin: 0;
-      font-size: 27px;
-      line-height: 1.05;
-      letter-spacing: -0.045em;
-    }
-
-    .launch-panel p,
-    .launch-panel li {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.56;
-    }
-
-    .comment {
-      font-size: 14px;
-      line-height: 1.58;
-      color: var(--ink-soft);
-      white-space: pre-line;
-    }
-
-    .faq-list {
-      margin: 14px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .faq-list li {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      color: var(--ink-soft);
-      font-weight: 720;
-    }
-
-    .final-cta {
-      padding: 38px 0 64px;
-    }
-
-    .footer-card {
-      min-height: 164px;
-      padding: 28px;
-      border-radius: 34px;
-      background: var(--ink);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      box-shadow: 0 30px 80px rgba(7,20,38,0.18);
-    }
-
-    .footer-card strong {
-      display: block;
-      font-size: 28px;
-      letter-spacing: -0.04em;
-    }
-
-    .footer-card span {
-      display: block;
-      margin-top: 8px;
-      color: rgba(255,255,255,0.68);
-    }
-
-    .footer-card .button {
-      background: #fff;
-      color: var(--ink);
-      box-shadow: none;
-      white-space: nowrap;
-    }
-
-    footer {
-      padding: 0 0 38px;
-      color: var(--quiet);
-      font-size: 13px;
-      text-align: center;
-    }
-
-    @media (max-width: 1060px) {
-      .hero,
-      .privacy-diagram,
-      .launch-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: auto;
-      }
-
-      .stage {
-        min-height: 620px;
-      }
-
-      .stage-board {
-        left: 0;
-      }
-
-      .phone {
-        left: 50%;
-        transform: translateX(-50%);
-      }
-
-      .source-card,
-      .csv-card {
-        left: 24px;
-      }
-
-      .summary-card,
-      .ai-card {
-        right: 24px;
-      }
-
-      .workflow,
-      .flow-line,
-      .proof-strip {
-        grid-template-columns: 1fr;
-      }
-
-      .gallery-rail {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .gallery-rail .gallery-card {
-        grid-column: span 1;
-      }
-
-      .proof-item {
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .proof-item:last-child {
-        border-bottom: 0;
-      }
-
-      .nav-links {
-        display: none;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .shell {
-        width: min(100% - 28px, var(--max));
-      }
-
-      .nav {
-        height: auto;
-        padding: 16px 0;
-      }
-
-      .nav .button {
-        min-height: 42px;
-        padding: 0 14px;
-        font-size: 14px;
-      }
-
-      h1 {
-        font-size: clamp(46px, 13vw, 62px);
-        line-height: 1.03;
-        letter-spacing: -0.036em;
-      }
-
-      .lead {
-        font-size: 20px;
-      }
-
-      .hero {
-        padding-top: 28px;
-        gap: 24px;
-      }
-
-      .hero-points {
-        grid-template-columns: 1fr;
-      }
-
-      .stage {
-        min-height: 520px;
-        transform: scale(0.84);
-        transform-origin: top center;
-        margin-bottom: -74px;
-      }
-
-      .stage-board {
-        inset: 60px -42px 24px -42px;
-      }
-
-      .source-card {
-        top: 112px;
-      }
-
-      .summary-card {
-        top: 118px;
-        width: 214px;
-      }
-
-      .csv-card {
-        width: 205px;
-      }
-
-      .ai-card {
-        width: 214px;
-      }
-
-      .gallery-rail {
-        grid-template-columns: 1fr;
-        width: min(100% - 28px, var(--max));
-      }
-
-      .gallery-rail .gallery-card {
-        grid-column: span 1;
-      }
-
-      .privacy-diagram {
-        padding: 24px;
-      }
-
-      .flow-line::before {
-        display: none;
-      }
-
-      .footer-card {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
-  </style>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HealthExport Local">
+  <meta property="og:title" content="HealthExport Local | Apple Health overview and CSV export">
+  <meta property="og:description" content="Review Apple Health data on your iPhone. Choose a date range and data categories, then save or share a CSV created on your device.">
+  <meta property="og:url" content="https://s632533290.github.io/HealthExporter/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <link rel="canonical" href="https://s632533290.github.io/HealthExporter/">
+  <link rel="alternate" hreflang="en" href="https://s632533290.github.io/HealthExporter/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://s632533290.github.io/HealthExporter/zh-Hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://s632533290.github.io/HealthExporter/zh-Hant/">
+  <link rel="alternate" hreflang="ja" href="https://s632533290.github.io/HealthExporter/ja/">
+  <link rel="alternate" hreflang="ko" href="https://s632533290.github.io/HealthExporter/ko/">
+  <link rel="alternate" hreflang="de" href="https://s632533290.github.io/HealthExporter/de/">
+  <link rel="alternate" hreflang="fr" href="https://s632533290.github.io/HealthExporter/fr/">
+  <link rel="alternate" hreflang="es" href="https://s632533290.github.io/HealthExporter/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://s632533290.github.io/HealthExporter/pt-BR/">
+  <link rel="alternate" hreflang="it" href="https://s632533290.github.io/HealthExporter/it/">
+  <link rel="alternate" hreflang="x-default" href="https://s632533290.github.io/HealthExporter/">
+  <link rel="stylesheet" href="./site.css">
 </head>
 <body>
-  <header class="shell nav">
-    <a class="brand" href="#top" aria-label="HealthExport Local home">
-      <img src="assets/product-hunt/thumbnail/healthexport-local-producthunt-thumbnail.png" alt="HealthExport Local icon">
-      <span>HealthExport Local</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#product">Product</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#launch">Product Hunt</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="shell nav" id="top">
+    <a class="brand" href="#top">HealthExport Local</a>
+    <nav class="languages" aria-label="Site language">
+      <details>
+        <summary><span class="sr-only">Change language</span> <span lang="en">English</span></summary>
+        <ul>
+          <li><a href="./" lang="en" hreflang="en" aria-current="page">English</a></li>
+          <li><a href="./zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="./zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+          <li><a href="./ja/" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="./ko/" lang="ko" hreflang="ko">한국어</a></li>
+          <li><a href="./de/" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="./fr/" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="./es/" lang="es" hreflang="es">Español</a></li>
+          <li><a href="./pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+          <li><a href="./it/" lang="it" hreflang="it">Italiano</a></li>
+        </ul>
+      </details>
     </nav>
-    <a class="button" href="https://apps.apple.com/app/id6761297560">Get the app</a>
   </header>
 
-  <main id="top">
-    <section class="shell hero" id="product">
-      <div class="hero-copy">
-        <h1>Export Apple Health data for <span class="accent">AI, locally.</span></h1>
-        <p class="lead">CSV files and AI-ready summaries, generated on device.</p>
-        <div class="cta-row">
-          <a class="button" href="https://apps.apple.com/app/id6761297560">Get the app</a>
-          <a class="button secondary" href="#gallery">View gallery</a>
-        </div>
-        <div class="hero-points" aria-label="Key benefits">
-          <div class="micro-proof">
-            <strong>100% on-device</strong>
-            <span>Your data stays with you.</span>
-          </div>
-          <div class="micro-proof">
-            <strong>Private by design</strong>
-            <span>No account. No server upload.</span>
-          </div>
-          <div class="micro-proof">
-            <strong>Powerful and simple</strong>
-            <span>Filter, export, summarize.</span>
-          </div>
-        </div>
+  <main class="shell" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Your Apple Health data, <span>ready to export</span></h1>
+        <p class="lead">See your health data at a glance and turn the records you choose into a CSV file directly on your iPhone.</p>
+        <a class="button" href="https://apps.apple.com/app/id6761297560">View on the App Store</a>
       </div>
-
-      <div class="stage" aria-label="HealthExport Local product workflow preview">
-        <div class="stage-board"></div>
-        <div class="connector one"></div>
-        <div class="connector two"></div>
-        <div class="connector three"></div>
-        <div class="connector four"></div>
-        <div class="float-card source-card">
-          <img src="assets/product-hunt/thumbnail/healthexport-local-producthunt-thumbnail.png" alt="">
-          <strong>Apple Health</strong>
-          <span>HealthKit data</span>
-        </div>
-        <div class="float-card csv-card">
-          <strong>Clean CSV</strong>
-          <span>Export exact ranges.</span>
-          <div class="table" aria-hidden="true">
-            <div><b>date</b><b>steps</b><b>hr</b></div>
-            <div><span>06-01</span><span>8123</span><span>64</span></div>
-            <div><span>06-02</span><span>9245</span><span>63</span></div>
-          </div>
-        </div>
-        <div class="phone">
-          <img src="assets/product-hunt/gallery/01-portable-apple-health-data.png" alt="HealthExport Local data overview">
-        </div>
-        <div class="float-card summary-card">
-          <span class="tag">AI-ready</span>
-          <strong>Health Summary</strong>
-          <span>Average steps, sleep, heart rate and trends in structured text.</span>
-        </div>
-        <div class="float-card ai-card">
-          <strong>Paste into your AI</strong>
-          <span>You choose where it goes.</span>
-          <div class="ai-row" aria-hidden="true">
-            <div class="ai-dot">GPT</div>
-            <div class="ai-dot">AI</div>
-            <div class="ai-dot">G</div>
-            <div class="ai-dot">...</div>
-          </div>
-        </div>
-      </div>
+      <section class="workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">How export works</h2>
+        <ol>
+          <li>Review your data from the Health app.</li>
+          <li>Pick a date range and the categories you want to export.</li>
+          <li>Choose where to save the CSV or how to share it.</li>
+        </ol>
+      </section>
     </section>
 
-    <div class="shell proof-strip" aria-label="Privacy proof points">
-      <div class="proof-item">
-        <strong>No account</strong>
-        <span>Use everything instantly.</span>
+    <section class="access" aria-labelledby="access-title">
+      <h2 id="access-title">Planned export options</h2>
+      <div class="plan-table">
+        <table aria-labelledby="access-title">
+          <thead>
+            <tr>
+              <th scope="col">Export features</th>
+              <th scope="col">Free</th>
+              <th scope="col">Full Access</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Manually export today’s or yesterday’s data as a CSV</th>
+              <td><span aria-hidden="true" class="included">✓</span><span class="sr-only">Included</span></td>
+              <td><span aria-hidden="true" class="included">✓</span><span class="sr-only">Included</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Export a longer period or a custom date range</th>
+              <td><span aria-hidden="true">×</span><span class="sr-only">Not included</span></td>
+              <td><span aria-hidden="true" class="included">✓</span><span class="sr-only">Included</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Export with Shortcuts</th>
+              <td><span aria-hidden="true">×</span><span class="sr-only">Not included</span></td>
+              <td><span aria-hidden="true" class="included">✓</span><span class="sr-only">Included</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Schedule backups to a folder</th>
+              <td><span aria-hidden="true">×</span><span class="sr-only">Not included</span></td>
+              <td><span aria-hidden="true" class="included">✓</span><span class="sr-only">Included</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="plan-options">Full Access options include monthly or yearly subscriptions and a one-time lifetime purchase.</p>
       </div>
-      <div class="proof-item">
-        <strong>No AI API call</strong>
-        <span>Summaries are generated locally.</span>
-      </div>
-      <div class="proof-item">
-        <strong>No health data upload</strong>
-        <span>Your data stays on your device.</span>
-      </div>
-    </div>
-
-    <section class="shell" id="workflow">
-      <div class="section-head">
-        <h2>From HealthKit to any AI</h2>
-        <p>Choose what you need. Export clean data. Paste it where it helps.</p>
-      </div>
-      <div class="workflow">
-        <div class="step">
-          <small>Source</small>
-          <strong>Apple Health</strong>
-          <p>Read activity, workouts, heart rate, sleep, body measurements, nutrition and more.</p>
-        </div>
-        <div class="step">
-          <small>Local app</small>
-          <strong>HealthExport Local</strong>
-          <p>Select a date range, choose data categories, and keep processing on device.</p>
-        </div>
-        <div class="step">
-          <small>Output</small>
-          <strong>CSV or text</strong>
-          <p>Export raw samples, daily summaries, or plain text summaries for prompts.</p>
-        </div>
-        <div class="step">
-          <small>Destination</small>
-          <strong>Your workflow</strong>
-          <p>Use spreadsheets, Python, ChatGPT, Claude, Gemini, or your own analysis setup.</p>
-        </div>
-      </div>
+      <section class="purchase-note" aria-labelledby="purchase-title">
+        <h3 id="purchase-title">Already bought lifetime access?</h3>
+        <p>If you previously made a verified one-time purchase, you keep permanent Full Access at no extra cost. In the app, choose <strong>Restore Purchases</strong> if needed.</p>
+      </section>
     </section>
 
-    <section id="gallery">
-      <div class="shell section-head">
-        <h2>Product Hunt gallery</h2>
-        <p>Launch visuals built from real product screens, data-flow graphics, and a clean light brand system.</p>
-      </div>
-      <div class="gallery-wrap">
-        <div class="gallery-rail" aria-label="Product Hunt gallery assets">
-          <a class="gallery-card" href="assets/product-hunt/gallery/01-portable-apple-health-data.png"><img src="assets/product-hunt/gallery/01-portable-apple-health-data.png" alt="Your Apple Health data, finally portable"></a>
-          <a class="gallery-card" href="assets/product-hunt/gallery/02-healthkit-to-any-ai.png"><img src="assets/product-hunt/gallery/02-healthkit-to-any-ai.png" alt="From HealthKit to any AI"></a>
-          <a class="gallery-card" href="assets/product-hunt/gallery/03-export-exact-range.png"><img src="assets/product-hunt/gallery/03-export-exact-range.png" alt="Export the exact range you need"></a>
-          <a class="gallery-card" href="assets/product-hunt/gallery/04-shortcuts-backup.png"><img src="assets/product-hunt/gallery/04-shortcuts-backup.png" alt="Automate backups with Shortcuts"></a>
-          <a class="gallery-card" href="assets/product-hunt/gallery/05-private-by-design.png"><img src="assets/product-hunt/gallery/05-private-by-design.png" alt="Private by design"></a>
-        </div>
-      </div>
-      <div class="gallery-link">
-        <a class="button secondary" href="assets/product-hunt/gallery/01-portable-apple-health-data.png">View full gallery</a>
-      </div>
-    </section>
-
-    <section class="shell" id="privacy">
-      <div class="privacy-diagram">
-        <div>
-          <h2>Local processing. Total control.</h2>
-          <p>HealthExport Local reads data from HealthKit on your device, processes it locally, and gives you files or text. You decide where it goes.</p>
-        </div>
-        <div class="flow-line" aria-label="Local processing diagram">
-          <div class="flow-node">
-            <img src="assets/product-hunt/thumbnail/healthexport-local-producthunt-thumbnail.png" alt="">
-            <strong>HealthKit</strong>
-            <span>on your iPhone</span>
-          </div>
-          <div class="flow-node">
-            <img src="assets/product-hunt/thumbnail/healthexport-local-producthunt-thumbnail.png" alt="">
-            <strong>HealthExport</strong>
-            <span>on-device</span>
-          </div>
-          <div class="flow-node">
-            <strong>CSV / Text</strong>
-            <span>on your device</span>
-          </div>
-          <div class="flow-node">
-            <strong>You choose</strong>
-            <span>what to do next</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="shell" id="launch">
-      <div class="launch-grid">
-        <div class="launch-panel">
-          <h3>Join the conversation</h3>
-          <p>I would love feedback on how this app fits into your workflow and what export format makes health data most useful.</p>
-          <a class="button secondary" href="https://www.producthunt.com/">View on Product Hunt</a>
-        </div>
-        <div class="launch-panel">
-          <h3>First comment draft</h3>
-          <p class="comment">Hi Product Hunt, I built HealthExport Local to make Apple Health data easier to use outside the Health app.
-
-Instead of exporting a huge all-or-nothing archive, you can choose a date range, select the data types you care about, export CSV files, or generate a structured local summary you can paste into your preferred AI app.</p>
-        </div>
-        <div class="launch-panel">
-          <h3>FAQ preview</h3>
-          <ul class="faq-list">
-            <li>Does the app upload my health data?</li>
-            <li>Does the app call AI APIs?</li>
-            <li>What can I export?</li>
-            <li>Is this medical advice?</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="shell final-cta">
-      <div class="footer-card">
-        <div>
-          <strong>HealthExport Local</strong>
-          <span>Export Apple Health data for AI, locally.</span>
-        </div>
-        <a class="button" href="https://apps.apple.com/app/id6761297560">Get the app</a>
-      </div>
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <details>
+        <summary>What can I include in a CSV?</summary>
+        <p>Choose which health data categories to include and the date range you want to export. Longer periods and custom date ranges require Full Access.</p>
+      </details>
+      <details>
+        <summary>Do I need an account?</summary>
+        <p>You can review and export your Apple Health data without creating an account.</p>
+      </details>
+      <details>
+        <summary>Where is my CSV saved?</summary>
+        <p>The CSV is created on your iPhone. You decide where to save it or how to share it.</p>
+      </details>
     </section>
   </main>
 
-  <footer class="shell">
-    HealthExport Local is for personal records, export, backup, and self-review. It does not provide medical diagnosis or medical advice.
+  <footer class="shell site-footer">
+    <span>HealthExport Local</span>
+    <nav aria-label="Legal links">
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+    </nav>
   </footer>
 </body>
 </html>
