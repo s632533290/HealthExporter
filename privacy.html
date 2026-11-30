@@ -63,7 +63,12 @@
 <noscript>
   <main>
     <h1>Privacy Policy · HealthExport Local</h1>
-    <p>HealthExport Local reads Apple Health data only with your permission and processes it on your device. The developer does not collect any data and runs no server. Data leaves your device only when you share an exported file, paste a copied summary into another app, turn on Cloud Sync to your own WebDAV server, or turn on outdoor weather context (your location is sent to Apple WeatherKit). Contact: onenfiction@gmail.com</p>
+    <p>Updated December 1, 2026. The developer does not operate a server or collect data from this app.</p>
+    <p>Starting with 4.1.1, the app reads, analyzes, and exports the Apple Health data you authorize on your device. There is no built-in AI service, Google Drive or WebDAV sync, direct iCloud upload, local-network server, or WeatherKit integration in this version.</p>
+    <p>Your exports stay local unless you explicitly choose a destination in the system Files or Share interface, including a folder you configure for backups. The selected app or service may then handle the file under its own privacy policy. In versions that support a paired Apple Watch, Apple’s WatchConnectivity may transfer a health snapshot to that watch.</p>
+    <p>Earlier versions only: some builds could contact an AI provider you configured, upload health summaries to a WebDAV server you configured, or request weather from Apple WeatherKit when you enabled the relevant feature. WeatherKit was already removed from 4.1.0 (52). These integrations are not part of 4.1.1.</p>
+    <p>Apple handles monthly and yearly subscriptions, one-time lifetime purchases, and restoration of previous purchases through the App Store. The app uses StoreKit to check which features you have access to; it does not receive your payment details.</p>
+    <p>Contact: <a href="mailto:onenfiction@gmail.com">onenfiction@gmail.com</a></p>
   </main>
 </noscript>
 <script>
@@ -75,7 +80,7 @@ const LANGS = [
 const T = {
   "en": {
     title: "Privacy Policy",
-    meta: "HealthExport Local · Effective October 30, 2026",
+    meta: "HealthExport Local · Updated December 1, 2026",
     s: [
       ["Summary", ["HealthExport Local is an on-device tool for Apple Health. It needs no account, contains no advertising or analytics SDKs, and the developer runs no server. The developer does not collect, receive, store, sell, or share any of your data."]],
       ["Health data", [
@@ -84,14 +89,11 @@ const T = {
         "Health data is never used for advertising or marketing and is never sold."
       ]],
       ["When data leaves your device", [
-        "Only through actions you start:",
-        "• Exported files: CSV or ZIP files leave your device only when you choose a destination in the system share sheet, the Files app, or a folder you selected for backup.",
-        "• AI summaries: the summary is copied to the clipboard. If you choose an AI app or website, the app opens it, and you paste the text yourself. Nothing is sent automatically. That service's own privacy policy applies to what you paste.",
-        "• Cloud Sync (off by default): when you turn it on and enter your own WebDAV server (for example Nextcloud, Koofr, or Jianguoyun), health summaries are uploaded only to that address. Your server password is stored in the iOS Keychain on your device.",
-        "• Weather context: only when you turn on environment enhancement and choose outdoor, your current location is sent to Apple WeatherKit to fetch weather. The app does not keep your location.",
-        "• Apple Watch: the iPhone sends a health status snapshot to your paired Apple Watch through Apple's WatchConnectivity."
+        "Starting with 4.1.1, the app reads, analyzes, and exports the Apple Health data you authorize on your device. There is no built-in AI service, Google Drive or WebDAV sync, direct iCloud upload, local-network server, or WeatherKit integration in this version.",
+        "Your exports stay local unless you explicitly choose a destination in the system Files or Share interface, including a folder you configure for backups. The selected app or service may then handle the file under its own privacy policy. In versions that support a paired Apple Watch, Apple’s WatchConnectivity may transfer a health snapshot to that watch.",
+        "Earlier versions only: some builds could contact an AI provider you configured, upload health summaries to a WebDAV server you configured, or request weather from Apple WeatherKit when you enabled the relevant feature. WeatherKit was already removed from 4.1.0 (52). These integrations are not part of 4.1.1."
       ]],
-      ["Purchases", ["Full Access is a one-time purchase processed by the Apple App Store. The app only receives whether the purchase is active. It never sees your payment details."]],
+      ["Purchases", ["Apple handles monthly and yearly subscriptions, one-time lifetime purchases, and restoration of previous purchases through the App Store. The app uses StoreKit to check which features you have access to; it does not receive your payment details."]],
       ["Data stored on your device", ["Settings, the analysis profile you confirm, and temporary export files are stored on your device. Temporary files are cleaned up automatically. Deleting the app removes its data. Data already in Apple Health stays under your control in the Health app."]],
       ["Medical disclaimer", ["Analysis, scores, and summaries are for personal reference only and are not medical advice or diagnosis."]],
       ["Children", ["The app is not directed to children and does not knowingly collect any information from anyone."]],
@@ -100,7 +102,7 @@ const T = {
   },
   "zh-Hans": {
     title: "隐私政策",
-    meta: "健康数据随手查（HealthExport Local）· 2026 年 10 月 30 日起生效",
+    meta: "HealthExport Local · 更新于 2026 年 12 月 1 日",
     s: [
       ["概述", ["健康数据随手查是配合 Apple 健康使用的本地工具。无需账号，不含广告或统计分析 SDK，开发者没有服务器。开发者不会收集、接收、存储、出售或共享你的任何数据。"]],
       ["健康数据", [
@@ -109,14 +111,11 @@ const T = {
         "健康数据不会用于广告或营销，也不会被出售。"
       ]],
       ["数据何时离开你的设备", [
-        "只会通过你主动发起的操作：",
-        "• 导出文件：CSV 或 ZIP 文件只有在你通过系统分享面板、「文件」App 或你选定的备份文件夹选择去处后，才会离开设备。",
-        "• AI 摘要：摘要只复制到剪贴板。你选择 AI App 或网站后，App 会打开它，由你自己粘贴，App 不会自动发送。你粘贴的内容适用该服务自己的隐私政策。",
-        "• 云端同步（默认关闭）：开启并填写你自己的 WebDAV 服务器（例如坚果云、Koofr、Nextcloud）后，健康摘要只会上传到该地址。服务器密码保存在设备的 iOS 钥匙串中。",
-        "• 天气环境：只有当你开启环境增强并选择户外时，当前位置才会发送给 Apple WeatherKit 以获取天气。App 不保存你的位置。",
-        "• Apple Watch：iPhone 通过 Apple 的 WatchConnectivity 把健康状态快照发送到你配对的 Apple Watch。"
+        "自 4.1.1 起，App 只在设备上读取、分析和导出你授权的 Apple 健康数据。本版本不提供内置 AI 服务、Google Drive 或 WebDAV 同步、直接上传 iCloud、局域网服务器或 WeatherKit 功能。",
+        "只有你通过系统「文件」或分享界面选定目标（包括设置为备份目标的文件夹）时，导出文件才可能离开设备。所选 App 或服务按自己的隐私政策处理文件。支持 Apple Watch 的版本可通过 Apple 的 WatchConnectivity 向已配对的手表传送健康状态快照。",
+        "仅适用于旧版：部分构建在你开启相应功能并完成配置后，可能连接你选定的 AI 服务、上传健康摘要到你设置的 WebDAV 服务器，或通过 Apple WeatherKit 查询天气。4.1.0（52）已移除 WeatherKit；4.1.1 不含上述集成。"
       ]],
-      ["购买", ["完整版为一次性购买，由 Apple App Store 处理。App 只获知购买是否有效，不会接触你的付款信息。"]],
+      ["购买", ["月订阅、年订阅、一次性终身买断及恢复过往购买均由 Apple App Store 处理。App 通过 StoreKit 核对可用权益，不接收你的支付信息。"]],
       ["设备上保存的数据", ["设置、你确认的分析资料和导出临时文件保存在你的设备上，临时文件会自动清理。删除 App 即删除其数据。已在 Apple 健康中的数据仍由你在「健康」App 中管理。"]],
       ["医疗免责", ["分析、评分与摘要仅供个人参考，不构成医疗建议或诊断。"]],
       ["儿童", ["本 App 并非面向儿童，也不会有意收集任何人的信息。"]],
@@ -125,7 +124,7 @@ const T = {
   },
   "zh-Hant": {
     title: "隱私權政策",
-    meta: "健康資料隨手查（HealthExport Local）· 2026 年 10 月 30 日起生效",
+    meta: "HealthExport Local · 更新於 2026 年 12 月 1 日",
     s: [
       ["概述", ["健康資料隨手查是搭配 Apple 健康使用的本機工具。無需帳號，不含廣告或統計分析 SDK，開發者沒有伺服器。開發者不會蒐集、接收、儲存、出售或分享你的任何資料。"]],
       ["健康資料", [
@@ -134,14 +133,11 @@ const T = {
         "健康資料不會用於廣告或行銷，也不會被出售。"
       ]],
       ["資料何時離開你的裝置", [
-        "只會透過你主動發起的操作：",
-        "• 匯出檔案：CSV 或 ZIP 檔案只有在你透過系統分享面板、「檔案」App 或你選定的備份資料夾選擇去處後，才會離開裝置。",
-        "• AI 摘要：摘要只複製到剪貼簿。你選擇 AI App 或網站後，App 會開啟它，由你自行貼上，App 不會自動傳送。你貼上的內容適用該服務自己的隱私權政策。",
-        "• 雲端同步（預設關閉）：開啟並填寫你自己的 WebDAV 伺服器（例如 Nextcloud、Koofr、坚果云）後，健康摘要只會上傳到該位址。伺服器密碼儲存在裝置的 iOS 鑰匙圈中。",
-        "• 天氣環境：只有當你開啟環境增強並選擇戶外時，目前位置才會傳送給 Apple WeatherKit 以取得天氣。App 不保存你的位置。",
-        "• Apple Watch：iPhone 透過 Apple 的 WatchConnectivity 將健康狀態快照傳送到你配對的 Apple Watch。"
+        "自 4.1.1 起，App 只在裝置上讀取、分析及匯出你授權的 Apple 健康資料。本版本不提供內建 AI 服務、Google Drive 或 WebDAV 同步、直接上傳 iCloud、區域網路伺服器或 WeatherKit 功能。",
+        "只有當你透過系統「檔案」或分享介面選擇目的地（包括設為備份目的地的資料夾）時，匯出檔案才可能離開裝置。所選 App 或服務依其隱私權政策處理檔案。支援 Apple Watch 的版本可透過 Apple 的 WatchConnectivity 將健康狀態快照傳送至已配對的手錶。",
+        "僅適用於舊版：部分版本在你啟用相應功能並完成設定後，可連線至選定的 AI 服務、將健康摘要上傳至指定的 WebDAV 伺服器，或透過 Apple WeatherKit 查詢天氣。4.1.0（52）已移除 WeatherKit；4.1.1 不含上述整合。"
       ]],
-      ["購買", ["完整版為一次性購買，由 Apple App Store 處理。App 只得知購買是否有效，不會接觸你的付款資訊。"]],
+      ["購買", ["月訂閱、年訂閱、一次性終身購買及回復既有購買均由 Apple App Store 處理。App 透過 StoreKit 核對使用權限，不接收你的付款資料。"]],
       ["裝置上保存的資料", ["設定、你確認的分析資料與匯出暫存檔案保存在你的裝置上，暫存檔案會自動清理。刪除 App 即刪除其資料。已在 Apple 健康中的資料仍由你在「健康」App 中管理。"]],
       ["醫療免責", ["分析、評分與摘要僅供個人參考，不構成醫療建議或診斷。"]],
       ["兒童", ["本 App 並非以兒童為對象，也不會有意蒐集任何人的資訊。"]],
@@ -150,7 +146,7 @@ const T = {
   },
   "ja": {
     title: "プライバシーポリシー",
-    meta: "HealthExport Local · 2026年10月30日発効",
+    meta: "HealthExport Local · 2026年12月1日更新",
     s: [
       ["概要", ["HealthExport Local は Apple ヘルスケアと連携して使う端末内のツールです。アカウント不要で、広告や解析の SDK は含まれず、開発者はサーバーを運営していません。開発者があなたのデータを収集、受信、保存、販売、共有することはありません。"]],
       ["健康データ", [
@@ -159,14 +155,11 @@ const T = {
         "健康データを広告やマーケティングに使用したり、販売したりすることはありません。"
       ]],
       ["データが端末の外に出る場合", [
-        "あなたが自分で操作したときだけです。",
-        "・書き出したファイル：CSV または ZIP ファイルは、共有シート、「ファイル」App、またはバックアップ用に選んだフォルダで送信先を選んだときだけ端末の外に出ます。",
-        "・AI サマリー：サマリーはクリップボードにコピーされます。AI アプリや Web サイトを選ぶとそれを開き、貼り付けはあなた自身が行います。自動送信はしません。貼り付けた内容には、そのサービスのプライバシーポリシーが適用されます。",
-        "・クラウド同期（初期状態はオフ）：オンにしてご自身の WebDAV サーバー（Nextcloud、Koofr など）を入力すると、健康サマリーはそのアドレスにだけアップロードされます。サーバーのパスワードは端末の iOS キーチェーンに保存されます。",
-        "・天気：環境補正をオンにして屋外を選んだときだけ、現在地を Apple WeatherKit に送って天気を取得します。位置情報は保存しません。",
-        "・Apple Watch：iPhone は Apple の WatchConnectivity を通じて、ペアリングされた Apple Watch に健康状態のスナップショットを送ります。"
+        "4.1.1 以降、許可された Apple ヘルスケアデータの読み取り、分析、書き出しは端末上で行われます。このバージョンには、内蔵 AI サービス、Google Drive や WebDAV への同期、iCloud への直接アップロード、ローカルネットワークサーバー、WeatherKit は含まれません。",
+        "書き出したファイルは、システムの「ファイル」または共有画面で保存先（バックアップ先に指定したフォルダを含む）を選ぶまで端末内に留まります。選んだアプリやサービスには、その提供元のプライバシーポリシーが適用されます。Apple Watch 対応版は、Apple の WatchConnectivity を介してペアリング済みの時計に健康状態のスナップショットを送ることがあります。",
+        "旧バージョンのみ：一部のビルドでは、該当機能を有効にして設定すると、指定した AI サービスへの接続、指定した WebDAV サーバーへの健康概要の送信、Apple WeatherKit による天気の取得が行われることがありました。WeatherKit は 4.1.0（52）で削除済みです。4.1.1 にはこれらの連携機能はありません。"
       ]],
-      ["購入", ["フルアクセスは Apple App Store が処理する買い切りの購入です。App が受け取るのは購入が有効かどうかだけで、支払い情報にはアクセスしません。"]],
+      ["購入", ["月額・年額の購読、買い切りの永久アクセス権、購入の復元は Apple App Store が処理します。アプリは StoreKit で利用権を確認し、支払い情報を受け取りません。"]],
       ["端末内に保存されるデータ", ["設定、あなたが確認した分析プロフィール、書き出しの一時ファイルは端末内に保存され、一時ファイルは自動的に削除されます。App を削除するとそのデータも削除されます。Apple ヘルスケア内のデータは、引き続き「ヘルスケア」App で管理できます。"]],
       ["医療に関する注意", ["分析、スコア、サマリーは個人の参考情報であり、医療上の助言や診断ではありません。"]],
       ["子ども", ["本 App は子ども向けではなく、誰の情報も意図的に収集しません。"]],
@@ -175,7 +168,7 @@ const T = {
   },
   "ko": {
     title: "개인정보 처리방침",
-    meta: "HealthExport Local · 2026년 10월 30일 시행",
+    meta: "HealthExport Local · 2026년 12월 1일 업데이트",
     s: [
       ["요약", ["HealthExport Local은 Apple 건강 앱과 함께 사용하는 기기 내 도구입니다. 계정이 필요 없고, 광고나 분석 SDK가 없으며, 개발자는 서버를 운영하지 않습니다. 개발자는 사용자의 어떤 데이터도 수집, 수신, 저장, 판매 또는 공유하지 않습니다."]],
       ["건강 데이터", [
@@ -184,14 +177,11 @@ const T = {
         "건강 데이터는 광고나 마케팅에 사용되지 않으며 판매되지 않습니다."
       ]],
       ["데이터가 기기를 벗어나는 경우", [
-        "사용자가 직접 시작한 작업으로만 가능합니다.",
-        "• 내보낸 파일: CSV 또는 ZIP 파일은 시스템 공유 시트, 파일 앱 또는 백업용으로 선택한 폴더에서 대상을 고를 때만 기기를 벗어납니다.",
-        "• AI 요약: 요약은 클립보드에 복사됩니다. AI 앱이나 웹사이트를 선택하면 앱이 이를 열고, 붙여넣기는 사용자가 직접 합니다. 자동으로 전송되지 않습니다. 붙여넣은 내용에는 해당 서비스의 개인정보 처리방침이 적용됩니다.",
-        "• 클라우드 동기화(기본값 꺼짐): 켜고 직접 운영하는 WebDAV 서버(Nextcloud, Koofr 등)를 입력하면 건강 요약은 그 주소로만 업로드됩니다. 서버 비밀번호는 기기의 iOS 키체인에 저장됩니다.",
-        "• 날씨 정보: 환경 보정을 켜고 실외를 선택한 경우에만 현재 위치를 Apple WeatherKit에 보내 날씨를 가져옵니다. 앱은 위치를 보관하지 않습니다.",
-        "• Apple Watch: iPhone은 Apple의 WatchConnectivity를 통해 페어링된 Apple Watch로 건강 상태 스냅샷을 보냅니다."
+        "4.1.1부터 사용자가 허용한 Apple 건강 데이터는 기기에서 읽고 분석하고 내보냅니다. 이 버전에는 내장 AI 서비스, Google Drive 또는 WebDAV 동기화, iCloud 직접 업로드, 로컬 네트워크 서버 및 WeatherKit이 포함되지 않습니다.",
+        "시스템 파일 또는 공유 화면에서 백업 폴더 등 저장 위치를 직접 선택할 때만 내보낸 파일이 기기 외부로 전송될 수 있습니다. 선택한 앱이나 서비스의 개인정보처리방침이 적용됩니다. Apple Watch 지원 버전에서는 Apple의 WatchConnectivity를 통해 페어링된 시계로 건강 상태 스냅샷을 보낼 수 있습니다.",
+        "이전 버전에만 해당합니다. 일부 빌드에서는 사용자가 관련 기능을 켜고 설정했을 때 지정한 AI 서비스에 연결하거나, 건강 요약을 지정한 WebDAV 서버에 업로드하거나, Apple WeatherKit에서 날씨를 조회할 수 있었습니다. WeatherKit은 4.1.0(52)에서 이미 제거되었으며 4.1.1에는 이러한 연동 기능이 없습니다."
       ]],
-      ["구매", ["전체 이용권은 Apple App Store가 처리하는 1회 구매입니다. 앱은 구매가 유효한지만 확인하며 결제 정보에는 접근하지 않습니다."]],
+      ["구매", ["월간·연간 구독, 일회성 평생 이용권 및 이전 구매 복원은 Apple App Store에서 처리됩니다. 앱은 StoreKit을 통해 이용 권한을 확인하며 결제 정보를 받지 않습니다."]],
       ["기기에 저장되는 데이터", ["설정, 사용자가 확인한 분석 프로필, 내보내기 임시 파일은 기기에 저장되며 임시 파일은 자동으로 정리됩니다. 앱을 삭제하면 해당 데이터도 삭제됩니다. Apple 건강에 있는 데이터는 계속 건강 앱에서 관리할 수 있습니다."]],
       ["의료 관련 안내", ["분석, 점수, 요약은 개인 참고용이며 의학적 조언이나 진단이 아닙니다."]],
       ["아동", ["이 앱은 아동을 대상으로 하지 않으며 누구의 정보도 의도적으로 수집하지 않습니다."]],
@@ -200,7 +190,7 @@ const T = {
   },
   "fr": {
     title: "Politique de confidentialité",
-    meta: "HealthExport Local · En vigueur le 30 octobre 2026",
+    meta: "HealthExport Local · Mise à jour le 1er décembre 2026",
     s: [
       ["Résumé", ["HealthExport Local est un outil local pour Apple Santé. Aucun compte n'est requis, l'app ne contient aucun SDK publicitaire ou d'analyse, et le développeur n'exploite aucun serveur. Le développeur ne collecte, ne reçoit, ne stocke, ne vend ni ne partage aucune de vos données."]],
       ["Données de santé", [
@@ -209,14 +199,11 @@ const T = {
         "Les données de santé ne sont jamais utilisées à des fins publicitaires ou marketing et ne sont jamais vendues."
       ]],
       ["Quand des données quittent votre appareil", [
-        "Uniquement par des actions que vous lancez :",
-        "• Fichiers exportés : les fichiers CSV ou ZIP ne quittent l'appareil que lorsque vous choisissez une destination dans la feuille de partage, l'app Fichiers ou un dossier de sauvegarde choisi.",
-        "• Résumés pour l'IA : le résumé est copié dans le presse-papiers. Si vous choisissez une app ou un site d'IA, l'app l'ouvre et vous collez le texte vous-même. Rien n'est envoyé automatiquement. La politique de confidentialité de ce service s'applique à ce que vous collez.",
-        "• Synchronisation cloud (désactivée par défaut) : si vous l'activez avec votre propre serveur WebDAV (Nextcloud, Koofr, etc.), les résumés ne sont envoyés qu'à cette adresse. Le mot de passe est stocké dans le trousseau iOS de l'appareil.",
-        "• Contexte météo : uniquement si vous activez l'enrichissement environnemental en extérieur, votre position est envoyée à Apple WeatherKit pour obtenir la météo. L'app ne conserve pas votre position.",
-        "• Apple Watch : l'iPhone envoie un aperçu de l'état de santé à votre Apple Watch jumelée via WatchConnectivity d'Apple."
+        "À partir de la version 4.1.1, les données Apple Santé que vous autorisez sont lues, analysées et exportées sur votre appareil. Cette version n’intègre aucun service d’IA, aucune synchronisation Google Drive ou WebDAV, aucun envoi direct vers iCloud, aucun serveur de réseau local et aucun accès à WeatherKit.",
+        "Les fichiers exportés restent sur l’appareil, sauf si vous choisissez une destination dans Fichiers ou dans le menu de partage du système, y compris un dossier de sauvegarde. L’application ou le service choisi applique alors sa propre politique de confidentialité. Les versions compatibles peuvent transmettre un aperçu de santé à votre Apple Watch jumelée via WatchConnectivity d’Apple.",
+        "Versions antérieures uniquement : certaines pouvaient contacter le service d’IA configuré, envoyer un résumé de santé au serveur WebDAV choisi ou demander la météo à Apple WeatherKit après activation de la fonction concernée. WeatherKit a déjà été retiré de la version 4.1.0 (52). Ces intégrations ne sont pas présentes dans la version 4.1.1."
       ]],
-      ["Achats", ["L'accès complet est un achat unique traité par l'App Store d'Apple. L'app sait seulement si l'achat est actif et n'a jamais accès à vos informations de paiement."]],
+      ["Achats", ["Apple gère les abonnements mensuels et annuels, les achats uniques à vie et la restauration des achats dans l’App Store. L’application utilise StoreKit pour vérifier les droits d’accès ; elle ne reçoit pas vos données de paiement."]],
       ["Données stockées sur l'appareil", ["Les réglages, le profil d'analyse que vous confirmez et les fichiers d'export temporaires restent sur votre appareil ; les fichiers temporaires sont supprimés automatiquement. Supprimer l'app supprime ses données. Les données d'Apple Santé restent gérées par vous dans l'app Santé."]],
       ["Avertissement médical", ["Les analyses, scores et résumés sont fournis à titre indicatif et ne constituent ni un avis ni un diagnostic médical."]],
       ["Enfants", ["L'app ne s'adresse pas aux enfants et ne collecte sciemment aucune information de quiconque."]],
@@ -225,7 +212,7 @@ const T = {
   },
   "de": {
     title: "Datenschutzerklärung",
-    meta: "HealthExport Local · Gültig ab 30. Oktober 2026",
+    meta: "HealthExport Local · Aktualisiert am 1. Dezember 2026",
     s: [
       ["Zusammenfassung", ["HealthExport Local ist ein lokales Werkzeug für Apple Health. Es ist kein Konto nötig, die App enthält keine Werbe- oder Analyse-SDKs, und der Entwickler betreibt keinen Server. Der Entwickler erhebt, empfängt, speichert, verkauft oder teilt keine deiner Daten."]],
       ["Gesundheitsdaten", [
@@ -234,14 +221,11 @@ const T = {
         "Gesundheitsdaten werden nie für Werbung oder Marketing verwendet und nie verkauft."
       ]],
       ["Wann Daten dein Gerät verlassen", [
-        "Nur durch Aktionen, die du selbst startest:",
-        "• Exportierte Dateien: CSV- oder ZIP-Dateien verlassen das Gerät nur, wenn du im Teilen-Menü, in der Dateien-App oder in einem gewählten Sicherungsordner ein Ziel auswählst.",
-        "• KI-Zusammenfassungen: Die Zusammenfassung wird in die Zwischenablage kopiert. Wählst du eine KI-App oder Website, öffnet die App sie, und du fügst den Text selbst ein. Es wird nichts automatisch gesendet. Für eingefügte Inhalte gilt die Datenschutzerklärung dieses Dienstes.",
-        "• Cloud-Sync (standardmäßig aus): Wenn du ihn mit deinem eigenen WebDAV-Server (z. B. Nextcloud, Koofr) einschaltest, werden Zusammenfassungen nur an diese Adresse hochgeladen. Das Server-Passwort liegt im iOS-Schlüsselbund auf dem Gerät.",
-        "• Wetterkontext: Nur wenn du die Umgebungsanreicherung einschaltest und „Draußen“ wählst, wird dein aktueller Standort an Apple WeatherKit gesendet, um das Wetter abzurufen. Die App speichert den Standort nicht.",
-        "• Apple Watch: Das iPhone sendet über Apples WatchConnectivity einen Gesundheitsstatus an deine gekoppelte Apple Watch."
+        "Ab Version 4.1.1 werden die freigegebenen Apple-Health-Daten auf deinem Gerät gelesen, ausgewertet und exportiert. Diese Version enthält keinen integrierten KI-Dienst, keine Google-Drive- oder WebDAV-Synchronisierung, keinen direkten iCloud-Upload, keinen lokalen Netzwerkserver und kein WeatherKit.",
+        "Exportierte Dateien bleiben auf deinem Gerät, sofern du nicht in der Dateien-App oder im System-Menü zum Teilen ein Ziel auswählst, etwa einen Sicherungsordner. Für die gewählte App oder den Dienst gilt dann dessen Datenschutzerklärung. Unterstützte Versionen können einen Gesundheitsstatus über Apples WatchConnectivity an die gekoppelte Apple Watch übermitteln.",
+        "Nur frühere Versionen: Manche Builds konnten bei aktivierter und eingerichteter Funktion den gewählten KI-Dienst kontaktieren, Gesundheitsübersichten an den gewählten WebDAV-Server senden oder Wetterdaten über Apple WeatherKit abrufen. WeatherKit wurde bereits mit Version 4.1.0 (52) entfernt. Version 4.1.1 enthält diese Integrationen nicht."
       ]],
-      ["Käufe", ["Der Vollzugriff ist ein Einmalkauf, der über den Apple App Store abgewickelt wird. Die App erfährt nur, ob der Kauf aktiv ist, und sieht nie deine Zahlungsdaten."]],
+      ["Käufe", ["Monats- und Jahresabos, lebenslange Einmalkäufe und die Wiederherstellung früherer Käufe wickelt Apple im App Store ab. Die App prüft deine Zugriffsrechte mit StoreKit und erhält keine Zahlungsdaten."]],
       ["Auf dem Gerät gespeicherte Daten", ["Einstellungen, das von dir bestätigte Analyseprofil und temporäre Exportdateien bleiben auf deinem Gerät; temporäre Dateien werden automatisch entfernt. Wenn du die App löschst, werden ihre Daten gelöscht. Daten in Apple Health verwaltest du weiterhin in der Health-App."]],
       ["Medizinischer Hinweis", ["Analysen, Werte und Zusammenfassungen dienen nur der persönlichen Orientierung und sind keine medizinische Beratung oder Diagnose."]],
       ["Kinder", ["Die App richtet sich nicht an Kinder und erhebt wissentlich von niemandem Informationen."]],
@@ -250,7 +234,7 @@ const T = {
   },
   "es": {
     title: "Política de privacidad",
-    meta: "HealthExport Local · Vigente desde el 30 de octubre de 2026",
+    meta: "HealthExport Local · Actualizada el 1 de diciembre de 2026",
     s: [
       ["Resumen", ["HealthExport Local es una herramienta local para Apple Salud. No requiere cuenta, no incluye SDK de publicidad ni de analítica y el desarrollador no tiene servidores. El desarrollador no recopila, recibe, almacena, vende ni comparte ninguno de tus datos."]],
       ["Datos de salud", [
@@ -259,14 +243,11 @@ const T = {
         "Los datos de salud nunca se usan para publicidad o marketing y nunca se venden."
       ]],
       ["Cuándo salen datos de tu dispositivo", [
-        "Solo mediante acciones que tú inicias:",
-        "• Archivos exportados: los CSV o ZIP solo salen del dispositivo cuando eliges un destino en la hoja de compartir, la app Archivos o una carpeta de copia de seguridad elegida.",
-        "• Resúmenes para IA: el resumen se copia al portapapeles. Si eliges una app o web de IA, la app la abre y tú pegas el texto. No se envía nada automáticamente. A lo que pegues se aplica la política de privacidad de ese servicio.",
-        "• Sincronización en la nube (desactivada por defecto): si la activas con tu propio servidor WebDAV (Nextcloud, Koofr, etc.), los resúmenes solo se suben a esa dirección. La contraseña se guarda en el llavero de iOS del dispositivo.",
-        "• Contexto del tiempo: solo si activas el contexto ambiental y eliges exterior, tu ubicación se envía a Apple WeatherKit para obtener el tiempo. La app no guarda tu ubicación.",
-        "• Apple Watch: el iPhone envía un resumen del estado de salud a tu Apple Watch enlazado mediante WatchConnectivity de Apple."
+        "A partir de la versión 4.1.1, los datos de Apple Salud que autorices se leen, analizan y exportan en tu dispositivo. Esta versión no incluye IA integrada, sincronización con Google Drive o WebDAV, cargas directas a iCloud, servidor de red local ni WeatherKit.",
+        "Los archivos exportados permanecen en el dispositivo, salvo que elijas un destino en Archivos o en el menú de compartir del sistema, incluida una carpeta de copias de seguridad. La aplicación o servicio elegido aplica su propia política de privacidad. Las versiones compatibles pueden enviar un resumen del estado de salud al Apple Watch enlazado mediante WatchConnectivity de Apple.",
+        "Solo en versiones anteriores: algunas podían contactar con el servicio de IA que configuraras, subir resúmenes de salud al servidor WebDAV que eligieras o consultar el tiempo mediante Apple WeatherKit al activar la función correspondiente. WeatherKit ya se eliminó de 4.1.0 (52). La versión 4.1.1 no incluye estas integraciones."
       ]],
-      ["Compras", ["El acceso completo es una compra única gestionada por el App Store de Apple. La app solo sabe si la compra está activa y nunca ve tus datos de pago."]],
+      ["Compras", ["Apple gestiona los abonos mensuales y anuales, la compra única de acceso de por vida y la restauración de compras en la App Store. La aplicación verifica tus derechos mediante StoreKit y no recibe tus datos de pago."]],
       ["Datos guardados en el dispositivo", ["Los ajustes, el perfil de análisis que confirmes y los archivos temporales de exportación se guardan en tu dispositivo; los temporales se eliminan automáticamente. Al borrar la app se borran sus datos. Los datos de Apple Salud siguen bajo tu control en la app Salud."]],
       ["Aviso médico", ["Los análisis, puntuaciones y resúmenes son solo de referencia personal y no constituyen consejo ni diagnóstico médico."]],
       ["Menores", ["La app no está dirigida a menores y no recopila a sabiendas información de nadie."]],
@@ -275,7 +256,7 @@ const T = {
   },
   "pt-BR": {
     title: "Política de Privacidade",
-    meta: "HealthExport Local · Em vigor desde 30 de outubro de 2026",
+    meta: "HealthExport Local · Atualizada em 1º de dezembro de 2026",
     s: [
       ["Resumo", ["O HealthExport Local é uma ferramenta local para o app Saúde da Apple. Não exige conta, não contém SDKs de publicidade ou análise, e o desenvolvedor não mantém servidores. O desenvolvedor não coleta, recebe, armazena, vende nem compartilha nenhum dos seus dados."]],
       ["Dados de saúde", [
@@ -284,14 +265,11 @@ const T = {
         "Dados de saúde nunca são usados para publicidade ou marketing e nunca são vendidos."
       ]],
       ["Quando os dados saem do seu dispositivo", [
-        "Somente por ações que você inicia:",
-        "• Arquivos exportados: CSV ou ZIP só saem do dispositivo quando você escolhe um destino na folha de compartilhamento, no app Arquivos ou em uma pasta de backup escolhida.",
-        "• Resumos para IA: o resumo é copiado para a área de transferência. Se você escolher um app ou site de IA, o app o abre e você mesmo cola o texto. Nada é enviado automaticamente. A política de privacidade desse serviço se aplica ao que você colar.",
-        "• Sincronização na nuvem (desativada por padrão): ao ativá-la com seu próprio servidor WebDAV (Nextcloud, Koofr etc.), os resumos são enviados apenas para esse endereço. A senha fica no Porta-chaves do iOS no dispositivo.",
-        "• Contexto do clima: somente se você ativar o contexto ambiental e escolher ao ar livre, sua localização é enviada ao Apple WeatherKit para obter o clima. O app não guarda sua localização.",
-        "• Apple Watch: o iPhone envia um resumo do estado de saúde ao seu Apple Watch emparelhado pelo WatchConnectivity da Apple."
+        "A partir da versão 4.1.1, os dados do app Saúde da Apple que você autoriza são lidos, analisados e exportados no seu dispositivo. Esta versão não inclui IA integrada, sincronização com Google Drive ou WebDAV, envio direto ao iCloud, servidor na rede local nem WeatherKit.",
+        "Os arquivos exportados ficam no dispositivo, a menos que você escolha um destino no app Arquivos ou no menu de compartilhamento do sistema, inclusive uma pasta de backup. O app ou serviço escolhido aplica sua própria política de privacidade. Versões compatíveis podem enviar um retrato do estado de saúde ao Apple Watch emparelhado pelo WatchConnectivity da Apple.",
+        "Somente nas versões anteriores: algumas podiam acessar o serviço de IA configurado, enviar resumos de saúde ao servidor WebDAV escolhido ou consultar o tempo pelo Apple WeatherKit ao ativar o recurso correspondente. O WeatherKit já foi removido da versão 4.1.0 (52). Essas integrações não fazem parte da versão 4.1.1."
       ]],
-      ["Compras", ["O Acesso Completo é uma compra única processada pela App Store da Apple. O app sabe apenas se a compra está ativa e nunca vê seus dados de pagamento."]],
+      ["Compras", ["A Apple processa assinaturas mensais e anuais, compras únicas com acesso vitalício e a restauração de compras pela App Store. O app verifica os direitos de acesso pelo StoreKit e não recebe seus dados de pagamento."]],
       ["Dados armazenados no dispositivo", ["Ajustes, o perfil de análise que você confirmar e arquivos temporários de exportação ficam no seu dispositivo; os temporários são removidos automaticamente. Apagar o app apaga seus dados. Os dados no Saúde continuam sob seu controle no app Saúde."]],
       ["Aviso médico", ["Análises, pontuações e resumos são apenas para referência pessoal e não são aconselhamento nem diagnóstico médico."]],
       ["Crianças", ["O app não é direcionado a crianças e não coleta intencionalmente informações de ninguém."]],
@@ -300,7 +278,7 @@ const T = {
   },
   "it": {
     title: "Informativa sulla privacy",
-    meta: "HealthExport Local · In vigore dal 30 ottobre 2026",
+    meta: "HealthExport Local · Aggiornata il 1° dicembre 2026",
     s: [
       ["Sintesi", ["HealthExport Local è uno strumento locale per Salute di Apple. Non richiede un account, non contiene SDK pubblicitari o di analisi e lo sviluppatore non gestisce server. Lo sviluppatore non raccoglie, riceve, conserva, vende o condivide alcun tuo dato."]],
       ["Dati sanitari", [
@@ -309,14 +287,11 @@ const T = {
         "I dati sanitari non vengono mai usati per pubblicità o marketing e non vengono mai venduti."
       ]],
       ["Quando i dati lasciano il dispositivo", [
-        "Solo tramite azioni che avvii tu:",
-        "• File esportati: i file CSV o ZIP lasciano il dispositivo solo quando scegli una destinazione nel foglio di condivisione, nell'app File o in una cartella di backup scelta.",
-        "• Riepiloghi per l'IA: il riepilogo viene copiato negli appunti. Se scegli un'app o un sito di IA, l'app lo apre e incolli tu il testo. Nulla viene inviato automaticamente. A ciò che incolli si applica l'informativa di quel servizio.",
-        "• Sincronizzazione cloud (disattivata per impostazione predefinita): se la attivi con il tuo server WebDAV (Nextcloud, Koofr ecc.), i riepiloghi vengono caricati solo a quell'indirizzo. La password è salvata nel portachiavi iOS del dispositivo.",
-        "• Contesto meteo: solo se attivi l'arricchimento ambientale e scegli all'aperto, la tua posizione viene inviata ad Apple WeatherKit per ottenere il meteo. L'app non conserva la posizione.",
-        "• Apple Watch: l'iPhone invia un'istantanea dello stato di salute al tuo Apple Watch abbinato tramite WatchConnectivity di Apple."
+        "Dalla versione 4.1.1, i dati di Apple Salute da te autorizzati vengono letti, analizzati ed esportati sul dispositivo. Questa versione non include servizi di IA integrati, sincronizzazione con Google Drive o WebDAV, caricamenti diretti su iCloud, server di rete locale o WeatherKit.",
+        "I file esportati rimangono sul dispositivo, salvo che tu scelga una destinazione in File o nel menu di condivisione di sistema, compresa una cartella di backup. All’app o al servizio scelto si applica la relativa informativa sulla privacy. Le versioni compatibili possono inviare un’istantanea dello stato di salute all’Apple Watch abbinato tramite WatchConnectivity di Apple.",
+        "Solo nelle versioni precedenti: alcune potevano contattare il servizio di IA configurato, inviare riepiloghi sanitari al server WebDAV scelto o consultare il meteo tramite Apple WeatherKit, se attivavi la relativa funzione. WeatherKit è già stato rimosso dalla versione 4.1.0 (52). La versione 4.1.1 non include queste integrazioni."
       ]],
-      ["Acquisti", ["L'accesso completo è un acquisto una tantum gestito dall'App Store di Apple. L'app sa solo se l'acquisto è attivo e non vede mai i tuoi dati di pagamento."]],
+      ["Acquisti", ["Apple gestisce tramite App Store gli abbonamenti mensili e annuali, l’acquisto una tantum a vita e il ripristino degli acquisti precedenti. L’app usa StoreKit per verificare i diritti di accesso e non riceve dati di pagamento."]],
       ["Dati salvati sul dispositivo", ["Impostazioni, profilo di analisi confermato e file temporanei di esportazione restano sul dispositivo; i file temporanei vengono eliminati automaticamente. Eliminando l'app si eliminano i suoi dati. I dati in Salute restano gestiti da te nell'app Salute."]],
       ["Avvertenza medica", ["Analisi, punteggi e riepiloghi sono solo un riferimento personale e non costituiscono consulenza o diagnosi medica."]],
       ["Minori", ["L'app non è rivolta ai minori e non raccoglie consapevolmente informazioni da nessuno."]],
